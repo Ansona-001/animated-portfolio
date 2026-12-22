@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.log
+
+# Local work files (raw screenshots, previews, contact sheets)
+design/raw/
+design/*.png
+design/preview.log
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+design/*.txt
