@@ -5,12 +5,9 @@ dist-ssr
 *.log
 
 # Local work files (raw screenshots, previews, contact sheets)
-design/raw/
-design/*.png
-design/preview.log
+design/
 
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-design/*.txt

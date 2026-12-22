@@ -7,6 +7,9 @@ import LiveProjectButton from '../components/LiveProjectButton';
 import homeShot from '../assets/seeyouthere/home.webp';
 import designsShot from '../assets/seeyouthere/designs.webp';
 import designShot from '../assets/seeyouthere/design.webp';
+import memoraHome from '../assets/memora/home.webp';
+import memoraAlbums from '../assets/memora/albums.webp';
+import memoraTimeline from '../assets/memora/timeline.webp';
 
 interface Project {
   number: string;
@@ -15,8 +18,8 @@ interface Project {
   href?: string;
   description: string;
   stack: string[];
-  col1: [string, string];
-  col2: string;
+  /** Three images fill the grid layout; a single image is shown full width. */
+  images: { src: string; alt: string }[];
 }
 
 const PROJECTS: Project[] = [
@@ -39,8 +42,37 @@ const PROJECTS: Project[] = [
       'nginx',
       'Cloudflare R2',
     ],
-    col1: [designsShot, designShot],
-    col2: homeShot,
+    images: [
+      { src: designsShot, alt: 'See You There design gallery' },
+      { src: designShot, alt: 'A See You There invitation design page' },
+      { src: homeShot, alt: 'See You There home page' },
+    ],
+  },
+  {
+    number: '02',
+    category: 'Personal · Full stack',
+    name: 'Memora',
+    href: 'https://memora.ansonaa.com',
+    description:
+      'A private, Netflix-inspired place for couples to keep their photos and videos. Two partners share one couple space with a timeline, albums, favourites and search, upload memories from any device, and can share a single album or page through a public link. It installs as a PWA, and AI suggestions help organise memories as they are added.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Material UI',
+      'TanStack Query',
+      'Zustand',
+      'FastAPI',
+      'PostgreSQL',
+      'pgvector',
+      'S3 storage',
+      'Docker',
+    ],
+    images: [
+      { src: memoraAlbums, alt: 'Memora albums' },
+      { src: memoraTimeline, alt: 'Memora timeline grouped by month' },
+      { src: memoraHome, alt: 'Memora home with the latest memory and favourites' },
+    ],
   },
 ];
 
@@ -119,30 +151,41 @@ function ProjectCard({ project, index, total, progress }: CardProps) {
         </div>
 
         {/* Image grid */}
-        <div className="flex min-h-0 flex-1 gap-3 sm:gap-4 md:gap-5">
-          <div className="flex h-full w-[40%] flex-col gap-3 sm:gap-4 md:gap-5">
-            <img
-              src={project.col1[0]}
-              alt="See You There design gallery"
-              loading="lazy"
-              className={`min-h-0 w-full flex-[2] object-cover ${IMG_RADIUS}`}
-            />
-            <img
-              src={project.col1[1]}
-              alt="A See You There invitation design page"
-              loading="lazy"
-              className={`min-h-0 w-full flex-[3] object-cover ${IMG_RADIUS}`}
-            />
+        {project.images.length >= 3 ? (
+          <div className="flex min-h-0 flex-1 gap-3 sm:gap-4 md:gap-5">
+            <div className="flex h-full w-[40%] flex-col gap-3 sm:gap-4 md:gap-5">
+              <img
+                src={project.images[0].src}
+                alt={project.images[0].alt}
+                loading="lazy"
+                className={`min-h-0 w-full flex-[2] object-cover ${IMG_RADIUS}`}
+              />
+              <img
+                src={project.images[1].src}
+                alt={project.images[1].alt}
+                loading="lazy"
+                className={`min-h-0 w-full flex-[3] object-cover ${IMG_RADIUS}`}
+              />
+            </div>
+            <div className="h-full w-[60%]">
+              <img
+                src={project.images[2].src}
+                alt={project.images[2].alt}
+                loading="lazy"
+                className={`h-full w-full object-cover ${IMG_RADIUS}`}
+              />
+            </div>
           </div>
-          <div className="h-full w-[60%]">
+        ) : (
+          <div className="min-h-0 flex-1">
             <img
-              src={project.col2}
-              alt="See You There home page"
+              src={project.images[0].src}
+              alt={project.images[0].alt}
               loading="lazy"
               className={`h-full w-full object-cover ${IMG_RADIUS}`}
             />
           </div>
-        </div>
+        )}
 
         {/* Mobile button placement */}
         <div className="flex justify-center sm:hidden">
