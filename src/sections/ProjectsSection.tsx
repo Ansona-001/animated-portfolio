@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
 import LiveProjectButton from '../components/LiveProjectButton';
@@ -10,6 +10,7 @@ import designShot from '../assets/seeyouthere/design.webp';
 import memoraHome from '../assets/memora/home.webp';
 import memoraAlbums from '../assets/memora/albums.webp';
 import memoraTimeline from '../assets/memora/timeline.webp';
+import memoraDemo from '../assets/memora/demo.mp4';
 
 interface Project {
   number: string;
@@ -20,6 +21,8 @@ interface Project {
   stack: string[];
   /** Three images fill the grid layout; a single image is shown full width. */
   images: { src: string; alt: string }[];
+  /** Screen recording that replaces the third (large) image in the grid layout. */
+  demo?: { src: string; label: string };
 }
 
 const PROJECTS: Project[] = [
@@ -52,7 +55,6 @@ const PROJECTS: Project[] = [
     number: '02',
     category: 'Personal · Full stack',
     name: 'Memora',
-    href: 'https://memora.ansonaa.com',
     description:
       'A private, Netflix-inspired place for couples to keep their photos and videos. Two partners share one couple space with a timeline, albums, favourites and search, upload memories from any device, and can share a single album or page through a public link. It installs as a PWA, and AI suggestions help organise memories as they are added.',
     stack: [
@@ -73,6 +75,10 @@ const PROJECTS: Project[] = [
       { src: memoraTimeline, alt: 'Memora timeline grouped by month' },
       { src: memoraHome, alt: 'Memora home with the latest memory and favourites' },
     ],
+    demo: {
+      src: memoraDemo,
+      label: 'Screen recording of Memora: home, timeline, albums and the photo viewer',
+    },
   },
 ];
 
@@ -86,6 +92,7 @@ interface CardProps {
 }
 
 function ProjectCard({ project, index, total, progress }: CardProps) {
+  const reduceMotion = useReducedMotion();
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const rangeStart = index / total;
   const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
@@ -168,12 +175,27 @@ function ProjectCard({ project, index, total, progress }: CardProps) {
               />
             </div>
             <div className="h-full w-[60%]">
-              <img
-                src={project.images[2].src}
-                alt={project.images[2].alt}
-                loading="lazy"
-                className={`h-full w-full object-cover ${IMG_RADIUS}`}
-              />
+              {project.demo ? (
+                <video
+                  src={project.demo.src}
+                  poster={project.images[2].src}
+                  aria-label={project.demo.label}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  autoPlay={!reduceMotion}
+                  controls={Boolean(reduceMotion)}
+                  className={`h-full w-full object-cover ${IMG_RADIUS}`}
+                />
+              ) : (
+                <img
+                  src={project.images[2].src}
+                  alt={project.images[2].alt}
+                  loading="lazy"
+                  className={`h-full w-full object-cover ${IMG_RADIUS}`}
+                />
+              )}
             </div>
           </div>
         ) : (
