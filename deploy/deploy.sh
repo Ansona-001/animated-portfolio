@@ -7,12 +7,15 @@ set -euo pipefail
 HOST="${DEPLOY_HOST:-185.182.185.48}"
 USER_NAME="${DEPLOY_USER:-ubuntu}"
 SITE_DIR=/var/www/portfolio-ansonaa
+# Optional: path to your ssh private key, e.g. DEPLOY_KEY=~/keys/contabo_vishnu_ed25519 bash deploy/deploy.sh
+SSH_OPTS=()
+[ -n "${DEPLOY_KEY:-}" ] && SSH_OPTS=(-i "$DEPLOY_KEY")
 
 npm ci
 npm run build
 test -s dist/index.html
 
-tar -C dist -cf - . | ssh "$USER_NAME@$HOST" "
+tar -C dist -cf - . | ssh "${SSH_OPTS[@]}" "$USER_NAME@$HOST" "
   set -euo pipefail
   stage=\$(mktemp -d)
   trap 'rm -rf \"\$stage\"' EXIT
